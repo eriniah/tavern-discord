@@ -11,6 +11,7 @@ dependencies {
     // TODO: EMM Remove this dependency from domain
     implementation libs.lavaplayer
     implementation libs.lavaplayer.youtube
+
     // TODO: EMM Remove this dependency from domain
     implementation libs.discordJda
 }

@@ -17,6 +17,11 @@ repositories {
         name "lavalinkDevReleases"
         url "https://maven.lavalink.dev/releases"
     }
+    // Per-commit snapshots built from the youtube-source 'main' branch
+    maven {
+        name "lavalinkDevSnapshots"
+        url "https://maven.lavalink.dev/snapshots"
+    }
 }
 
 test {

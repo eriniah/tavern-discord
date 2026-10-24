@@ -5,9 +5,10 @@ google-guava = '33.1.0-jre'
 discordJda = '6.3.1'
 jDave = '0.1.7'
 # Snapshot version for most recent youtube API fix
-# lavaplayer = 'afec211f05c9dcf0b6ee44276a02f0316ea2458a-SNAPSHOT'
-lavaplayer = '2.2.6'
-lavaplayer-youtube = '1.18.0'
+lavaplayer = '2.2.7'
+# Snapshot built by upstream CI from the head of the youtube-source 'main' branch
+# https://github.com/lavalink-devs/youtube-source/commits/main
+lavaplayer-youtube = '2be8e542d3f6f178e048dca565892684c2e40177-SNAPSHOT'
 
 jackson = '2.12.7'
 

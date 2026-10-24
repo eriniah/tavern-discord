@@ -15,6 +15,14 @@ import com.tavern.domain.model.discord.VoiceChannelId;
 import com.tavern.utilities.CollectionUtils;
 import com.tavern.utilities.Ref;
 import dev.lavalink.youtube.YoutubeAudioSourceManager;
+import dev.lavalink.youtube.clients.Android;
+import dev.lavalink.youtube.clients.AndroidVr;
+import dev.lavalink.youtube.clients.Ios;
+import dev.lavalink.youtube.clients.MWeb;
+import dev.lavalink.youtube.clients.Music;
+import dev.lavalink.youtube.clients.Web;
+import dev.lavalink.youtube.clients.WebEmbedded;
+import dev.lavalink.youtube.clients.skeleton.Client;
 import net.dv8tion.jda.api.entities.Guild;
 import net.dv8tion.jda.api.entities.GuildVoiceState;
 import net.dv8tion.jda.api.entities.channel.concrete.TextChannel;
@@ -41,8 +49,25 @@ public class LavaPlayerAudioService implements AudioService {
 	private final String YOUTUBE_SEARCH_PREFIX = "ytsearch:";
 	private final ModeService modeService;
 
+	/**
+	 * Clients used to resolve youtube tracks, queried in the order they are declared.
+	 * The library defaults (MUSIC, ANDROID_VR, WEB, WEBEMBEDDED) leave no working
+	 * fallback when youtube tightens its restrictions, which results in
+	 * AllClientsFailedException for every track. ANDROID and IOS are added as
+	 * fallbacks, MUSIC is kept for the ytmsearch: prefix.
+	 */
+	private static final Client[] YOUTUBE_CLIENTS = new Client[] {
+		new Music(),
+		new AndroidVr(),
+		new Android(),
+		new Ios(),
+		new Web(),
+		new MWeb(),
+		new WebEmbedded(),
+	};
+
 	public LavaPlayerAudioService(ModeService modeService) {
-		this.ytSourceManager = new YoutubeAudioSourceManager();
+		this.ytSourceManager = new YoutubeAudioSourceManager(true, true, true, YOUTUBE_CLIENTS);
 		playerManager.registerSourceManager(ytSourceManager);
 		AudioSourceManagers.registerRemoteSources(playerManager, YoutubeAudioSourceManager.class);
 		AudioSourceManagers.registerLocalSource(playerManager);
